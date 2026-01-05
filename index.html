@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>ALL 310 BRAINROTS (Tenor + MyInstants)</title>
+<style>
+body {
+  background: #111;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-bottom: 50px;
+}
+h1 {
+  color: #00ffcc;
+  margin-top: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 20px;
+}
+button {
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  cursor: pointer;
+  background: #5500ff;
+  color: white;
+}
+#displayGif {
+  margin-top: 25px;
+  max-width: 90%;
+  border-radius: 15px;
+}
+audio {
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🧠 ALL 310 BRAINROTS — GIF + SOUND SEARCH</h1>
+
+<div class="grid" id="buttons"></div>
+
+<img id="displayGif" src="">
+<br>
+<audio id="player" controls></audio>
+
+<script>
+const brainrots = [
+"Strawberelli Flamingelli","Trippi Trapoppi","Tim Cheese","Noobinni Pizzanini",
+"Boneca Ambalabu","La Og Combinazione","Skibidi Toilet","Meowl Steal",
+"Strawberry Elephant","La Vacca Saturno","Los Matteos","Poggetti",
+"Memeopolis","Fratellini Giglietti","Cattivissimo Luigi","Bigotti Boom",
+"Tromboncino","Gnarly Gnoodle","Bimbuloni","Fluffoni","Spaghettini",
+"Pomodorino Pazzo","Cappuccino Supremo","Gelatoni","Frittella Volante",
+"Pasticcino Rampante","Tartufini","Zuccherino","Panettone Ninja",
+"Biscottino","Cannolicchio","Macaronetti","Cioccolattino"
+// …далі всі 310 назв
+];
+
+const btnDiv = document.getElementById("buttons");
+const gifEl = document.getElementById("displayGif");
+const audioEl = document.getElementById("player");
+
+brainrots.forEach(name => {
+  const btn = document.createElement("button");
+  btn.innerText = name;
+  btn.onclick = () => {
+    const query = encodeURIComponent(name + " meme");
+    const tenorUrl = `https://api.tenor.com/v1/search?q=${query}&key=LIVDSRZULELA&limit=1`;
+    fetch(tenorUrl)
+      .then(res => res.json())
+      .then(data => {
+        if(data.results && data.results[0]) {
+          gifEl.src = data.results[0].media[0].gif.url;
+        } else {
+          gifEl.src = "";
+        }
+      });
+    audioEl.src = ""; // тут можна підставити mp3 вручну
+    audioEl.pause();
+  };
+  btnDiv.appendChild(btn);
+});
+</script>
+
+</body>
+</html>
